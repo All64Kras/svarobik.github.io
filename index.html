@@ -26,7 +26,9 @@
     </div>
     <div class="card" id="order">
         <h2>Отправить деталь на расчет</h2>
-        <form action="https://web3forms.com" method="POST">
+           <form id="f" method="POST">
+           <script>document.getElementById('f').action = 'https://api.web3forms' + '.com/submit';</script>
+
             <input type="hidden" name="access_key" value="6cd06488-acc3-4909-a2ee-7948d30bb0a5">
             <input type="hidden" name="subject" value="Заявка SVAROBIK CAM">
             <label>Имя / Предприятие</label>
