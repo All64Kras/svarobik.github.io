@@ -3,39 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Офлайн-программирование сварочных роботов</title>
+    <title>Офлайн-программирование сварочных роботов: CRP, Estun, GSK, RobotMeta, KUKA, FANUC, ABB, Yaskawa</title>
     <style>
-        body { font-family: sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; line-height: 1.5; }
-        .wrap { max-width: 900px; margin: 0 auto; }
-        .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
-        h1 { font-size: 28px; color: #f97316; }
-        .btn { display: inline-block; background: #f97316; color: #fff; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: bold; border: none; cursor: pointer; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; line-height: 1.5; }
+        .wrap { max-width: 920px; margin: 0 auto; }
+        .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 24px; margin-bottom: 20px; }
+        h1 { font-size: 28px; color: #f97316; margin-top: 0; }
+        h2 { font-size: 20px; margin-top: 0; color: #fff; }
+        .btn { display: inline-block; background: #f97316; color: #fff; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: bold; border: none; cursor: pointer; font-size: 16px; }
+        .btn:hover { background: #ea580c; }
         video { width: 100%; border-radius: 8px; background: #000; }
-        input, textarea { width: 100%; padding: 10px; margin: 6px 0 14px; border-radius: 5px; border: 1px solid #334155; background: #0f172a; color: #fff; box-sizing: border-box; }
+        .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .tag { background: #0f172a; border: 1px solid #475569; padding: 6px 12px; border-radius: 6px; font-size: 14px; color: #e2e8f0; }
+        .tag b { color: #f97316; }
+        input, select, textarea { width: 100%; padding: 10px; margin: 6px 0 14px; border-radius: 5px; border: 1px solid #334155; background: #0f172a; color: #fff; box-sizing: border-box; font-size: 15px; }
     </style>
 </head>
 <body>
 <div class="wrap">
     <div class="card">
-        <h1>SVAROBIK CAM — программы для сварочных роботов по STL</h1>
-        <p>Генерация управляющих программ под RobotMeta (.hy), G-code и другие контроллеры без остановки производства.</p>
-        <a href="#order" class="btn">Заказать бесплатный тест</a>
+        <h1>SVAROBIK CAM — программы для сварочных роботов по 3D-моделям (STL)</h1>
+        <p>Офлайн-программирование без остановки производства. Строим точные траектории прямых, дуговых и прерывистых швов, задаем колебания горелки (зигзаг) и режимы сварки.</p>
+        <a href="#order" class="btn">Заказать бесплатный тестовый прогон</a>
     </div>
+
+    <div class="card">
+        <h2>Поддерживаемые роботы и форматы программ</h2>
+        <p style="color:#94a3b8; font-size:14px; margin-bottom:10px;">Генерируем готовые управляющие файлы сразу под синтаксис вашего контроллера + 2D-карту очереди сварки:</p>
+        <div class="tags">
+            <div class="tag"><b>CRP</b> (.txt)</div>
+            <div class="tag"><b>Estun</b> (.erp)</div>
+            <div class="tag"><b>RobotMeta</b> (.hy)</div>
+            <div class="tag"><b>GSK</b> (.prg)</div>
+            <div class="tag"><b>KUKA KRL</b> (.src)</div>
+            <div class="tag"><b>FANUC TP</b> (.ls)</div>
+            <div class="tag"><b>ABB RAPID</b> (.mod)</div>
+            <div class="tag"><b>Yaskawa INFORM</b> (.jbi)</div>
+            <div class="tag"><b>Портальные ЧПУ</b> (.gcode)</div>
+        </div>
+    </div>
+
     <div class="card">
         <video controls><source src="demo.mp4" type="video/mp4"></video>
     </div>
     <div class="card" id="order">
-        <h2>Отправить деталь на расчет</h2>
-           <form id="f" method="POST">
-           <script>document.getElementById('f').action = 'https://api.web3forms' + '.com/submit';</script>
-
+        <h2>Отправить деталь на бесплатный тест</h2>
+        <p style="color:#94a3b8; font-size:14px;">Укажите модель робота и задачу — сделаем тестовую траекторию по вашей 3D-модели или чертежу.</p>
+        <form id="f" method="POST">
+        <script>document.getElementById('f').action = 'https://api.web3forms' + '.com/submit';</script>
             <input type="hidden" name="access_key" value="6cd06488-acc3-4909-a2ee-7948d30bb0a5">
             <input type="hidden" name="subject" value="Заявка SVAROBIK CAM">
             <label>Имя / Предприятие</label>
-            <input type="text" name="name" required>
-            <label>Телефон или Email</label>
-            <input type="text" name="contact" required>
-            <label>Модель робота и описание задачи</label>
+            <input type="text" name="name" placeholder="Например: Алексей, ООО МеталлСтрой" required>
+            <label>Телефон или Email для связи</label>
+            <input type="text" name="contact" placeholder="+7 (999) 000-00-00 или mail@plant.ru" required>
+            <label>Контроллер / Робот</label>
+            <select name="robot">
+                <option value="CRP (.txt)">CRP (.txt)</option>
+                <option value="Estun (.erp)">Estun (.erp)</option>
+                <option value="RobotMeta (.hy)">RobotMeta (.hy)</option>
+                <option value="GSK (.prg)">GSK (.prg)</option>
+                <option value="KUKA (.src)">KUKA KRL (.src)</option>
+                <option value="FANUC (.ls)">FANUC TP (.ls)</option>
+                <option value="ABB (.mod)">ABB RAPID (.mod)</option>
+                <option value="Yaskawa (.jbi)">Yaskawa INFORM (.jbi)</option>
+                <option value="G-code / Другой">G-code / Другой контроллер</option>
+            </select>
+            <label>Описание задачи (или ссылка на STL/чертеж на Яндекс.Диске)</label>
             <textarea name="message" rows="3" required></textarea>
             <button type="submit" class="btn" style="width:100%">Отправить заявку</button>
         </form>
